@@ -69,6 +69,16 @@ class SecurityScanWorkflowTests(unittest.TestCase):
             )
             self.assertIn('.github/clone-source-with-retry.sh', clone_step['run'])
 
+    def test_all_source_jobs_apply_package_patches_after_clone(self):
+        for job_name in ('quick-gate', 'ai-review', 'dependency-scan'):
+            steps = self.workflow['jobs'][job_name]['steps']
+            names = [step.get('name') for step in steps]
+            self.assertIn('Apply package patches', names)
+            self.assertGreater(
+                names.index('Apply package patches'),
+                names.index('Clone AUR source'),
+            )
+
     def test_cloned_source_does_not_dirty_the_workspace(self):
         ignored_paths = GITIGNORE_PATH.read_text().splitlines()
 
