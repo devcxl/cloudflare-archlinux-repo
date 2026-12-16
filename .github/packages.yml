@@ -90,6 +90,11 @@ packages:
     allowed-source-patterns:
       - https://registry.npmjs.org/@deepseek-ai/dsh/*
       - https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/*
+  - name: deepseek-harness-bin-autotrack
+    url: https://aur.archlinux.org/deepseek-harness-bin-autotrack.git
+    allowed-source-patterns:
+      - https://registry.npmjs.org/@deepseek-ai/dsh/*
+      - https://registry.npmjs.org/node-addon-require-builtin-*/*
   - name: claude-code
     url: https://aur.archlinux.org/claude-code.git
     allowed-source-patterns:
