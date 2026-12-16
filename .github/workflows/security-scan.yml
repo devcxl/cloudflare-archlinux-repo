@@ -37,12 +37,6 @@ jobs:
           bash .github/clone-source-with-retry.sh \
             "$SOURCE_URL" "$SOURCE_DIR"
 
-      - name: Apply package patches
-        env:
-          PACKAGE_NAME: ${{ inputs.package-name }}
-        run: |
-          bash .github/apply-package-patches.sh "$PACKAGE_NAME" "$SOURCE_DIR"
-
       - name: Security audit PKGBUILD
         uses: ./.github/pkgbuild-audit-action
         with:
@@ -92,12 +86,6 @@ jobs:
         run: |
           bash .github/clone-source-with-retry.sh \
             "$SOURCE_URL" "$SOURCE_DIR"
-
-      - name: Apply package patches
-        env:
-          PACKAGE_NAME: ${{ inputs.package-name }}
-        run: |
-          bash .github/apply-package-patches.sh "$PACKAGE_NAME" "$SOURCE_DIR"
 
       - name: Prepare source summary for AI
         id: source-summary
@@ -341,12 +329,6 @@ jobs:
         run: |
           bash .github/clone-source-with-retry.sh \
             "$SOURCE_URL" "$SOURCE_DIR"
-
-      - name: Apply package patches
-        env:
-          PACKAGE_NAME: ${{ inputs.package-name }}
-        run: |
-          bash .github/apply-package-patches.sh "$PACKAGE_NAME" "$SOURCE_DIR"
       - name: Trivy — filesystem vulnerability scan
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
