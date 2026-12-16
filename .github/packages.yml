@@ -14,15 +14,6 @@ packages:
     url: https://aur.archlinux.org/visual-studio-code-bin.git
     allowed-source-patterns:
       - https://update.code.visualstudio.com/*
-  - name: opencode-desktop-bin
-    url: https://aur.archlinux.org/opencode-desktop-bin.git
-    allowed-source-patterns:
-      - https://opencode.ai/files/bin/*
-      - https://raw.githubusercontent.com/anomalyco/opencode/*
-  - name: opencode-bin
-    url: https://aur.archlinux.org/opencode-bin.git
-    allowed-source-patterns:
-      - https://github.com/anomalyco/opencode/releases/download/*
   - name: opencode-beta
     url: https://aur.archlinux.org/opencode-beta.git
     allowed-source-patterns:
@@ -58,10 +49,6 @@ packages:
     allowed-source-patterns:
       - https://github.com/earendil-works/pi/releases/download/*
       - https://raw.githubusercontent.com/earendil-works/pi/*
-  - name: zcode
-    url: https://aur.archlinux.org/zcode.git
-    allowed-source-patterns:
-      - https://cdn-zcode.z.ai/zcode/electron/releases/*
   - name: cloudflare-wrangler
     url: https://aur.archlinux.org/cloudflare-wrangler.git
     allowed-source-patterns:
