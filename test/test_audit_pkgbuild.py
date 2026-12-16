@@ -471,6 +471,22 @@ source=("$_npmname-$pkgver.tgz::https://registry.npmjs.org/$_npmname/-/$_npmname
         self.assertFalse(blocking)
         self.assert_no_issue(issues, 'source-patterns-mismatch')
 
+    def test_pattern_match_expands_nested_custom_variables(self):
+        # 自定义变量引用其他静态变量（如 _urlbase=".../v${pkgver}"）应可递归展开
+        content = """pkgname=codegraph-bin
+pkgver=1.6.7
+_urlbase="https://github.com/colbymchenry/codegraph/releases/download/v${pkgver}"
+source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/colbymchenry/codegraph/v${pkgver}/LICENSE")
+source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_urlbase}/codegraph-linux-x64.tar.gz")
+source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_urlbase}/codegraph-linux-arm64.tar.gz")"""
+        patterns = [
+            'https://github.com/colbymchenry/codegraph/releases/download/*',
+            'https://raw.githubusercontent.com/colbymchenry/codegraph/*',
+        ]
+        issues, blocking = self._run(content, allowed_patterns=patterns)
+        self.assertFalse(blocking)
+        self.assert_no_issue(issues, 'source-patterns-mismatch')
+
     def test_pattern_match_custom_variable_dynamic_assignment_not_expanded(self):
         # 变量被动态赋值（含 $）时不应展开，URL 保留原样导致白名单不匹配
         content = """_npmname=wrangler

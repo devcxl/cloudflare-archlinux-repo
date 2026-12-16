@@ -125,8 +125,9 @@ def _extract_static_pkgbuild_variables(content):
         )
         if match:
             variables[name] = next(value for value in match.groups() if value is not None)
-    # 自定义静态标量：仅接受纯字符串/数字赋值，不包含命令替换等动态内容。
-    # 若同一变量在文件其他位置被动态赋值（含 $、反引号、命令替换），
+    # 自定义静态标量：接受纯字符串/数字赋值，也接受仅引用已知静态变量的
+    # 静态赋值（如 _urlbase="https://.../v${pkgver}"），用于展开 source URL。
+    # 若同一变量在文件其他位置被动态赋值（含命令替换、反引号等），
     # 则放弃展开该变量，避免替换结果与 bash 实际求值不一致。
     custom_candidates = {}
     dynamic_names = set()
@@ -137,14 +138,29 @@ def _extract_static_pkgbuild_variables(content):
     ):
         name = match.group(1)
         value = next(v for v in match.groups()[1:] if v is not None)
-        if re.search(r'[$`\\]|\$\{', value):
+        if re.search(r'\$\(|`|\\', value):
             dynamic_names.add(name)
             custom_candidates.pop(name, None)
         elif name not in custom_candidates:
             custom_candidates[name] = value
-    for name, value in custom_candidates.items():
-        if name not in variables and name not in dynamic_names:
-            variables[name] = value
+
+    # 迭代展开自定义变量间的静态引用；引用未知/动态变量时保留原样，
+    # 最终仍含未解析 $ 的变量不加入白名单展开表。
+    pending = {
+        name: value for name, value in custom_candidates.items()
+        if name not in variables and name not in dynamic_names
+    }
+    while pending:
+        progressed = False
+        for name in list(pending):
+            expanded = _expand_static_pkgbuild_variables(pending[name], variables)
+            if '$' in expanded or '`' in expanded or '\\' in expanded:
+                continue
+            variables[name] = expanded
+            del pending[name]
+            progressed = True
+        if not progressed:
+            break
     return variables
 
 
