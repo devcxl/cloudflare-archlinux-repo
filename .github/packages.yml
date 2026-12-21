@@ -113,4 +113,8 @@ packages:
     allowed-source-patterns:
       - https://downloads.cursor.com/production/*
       - https://gitlab.archlinux.org/archlinux/packaging/packages/code/-/raw/main/code.*
+  - name: sculta-bin
+    url: https://aur.archlinux.org/sculta-bin.git
+    allowed-source-patterns:
+      - https://github.com/wrong-nebula/sculta/releases/download/*
 
