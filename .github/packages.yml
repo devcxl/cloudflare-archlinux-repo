@@ -58,6 +58,8 @@ packages:
     url: https://aur.archlinux.org/agent-browser.git
     allowed-source-patterns:
       - https://registry.npmjs.org/agent-browser/*
+      - https://registry.npmjs.org/@agent-browser/cli-linux-x64-gnu/*
+      - https://registry.npmjs.org/@agent-browser/cli-linux-arm64-gnu/*
   - name: playwright-cli
     url: https://aur.archlinux.org/playwright-cli.git
     allowed-source-patterns:
